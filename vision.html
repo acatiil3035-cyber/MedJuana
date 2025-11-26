@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+    <html>
+        <head>
+		<title> MJ </title>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<link rel="stylesheet" href="style3.css">
+		<link rel="icon" href="logo1.png">
+		</head>
+		
+		<body>
+		   
+	<header>
+	<div class="ogol">
+	<div class="logo">
+        <img src="logo1.png" alt="Logo">
+	</div>
+	   <h2> MediJuana </h2>
+	 </div>
+	<nav class="navbar">
+       
+        
+            <a href="index.html">HOME</a>
+            <a href="about us.html">SYNTHESIS</a>
+			<a class="active" href="vision.html">CONTACTS</a>
+        </nav>
+    </header>
+
+
+
+	   
+	  
+       <section class="contact-header">
+        <h1>Contact Us</h1>
+        <p>
+            For concerns and inquiries please refer to the contact provided below. Thank you.
+       </p>
+	   </section>
+	  
+    <section class="contact-container">
+
+        
+        <div class="info">
+
+            <div class="info-box">
+                <h3>Address</h3>
+                <p>JP Rizal Extn., West Rembo, Makati City, Metro Manila, 1215, Philippines</p>
+            </div>
+
+            <div class="info-box">
+                <h3>Phone</h3>
+                <p>(02) 8882 0675</p>
+            </div>
+			<div class="info-box">
+                <h3>Email</h3>
+                <p>Dave Bornasal
+				<br/>
+				09671903091
+				<br/>
+				dbornasal.4078@umak.edu.ph 
+				<br />
+                <br/>
+                Joahna Marie T. Aguilar
+				<br/>
+                09953747035
+				<br/>
+               jaguilar.2061@umak.edu.ph 
+			   <br/>
+               <br/>
+               Niña Andrea E. Baldonido
+               09266380476
+               nbaldonido.1967@umak.edu.ph 
+			   <br/>
+               <br/>
+               Angel Faith L. Catiil
+			   <br/>
+               0954447189298
+			   <br/>
+               acatiil.3035@umak.edu.ph 
+			   <br/>
+              <br/>
+              Katlyne C. Caruz
+			  <br/>
+              09994871959
+			  <br/>
+              kcaruz.4277@umak.edu.ph 
+			  <br/>
+               <br/>
+              Cleanica C. Calderon 
+			  <br/>
+              09952070159
+			  <br/>
+              ccalderon.2853@umak.edu.ph 
+			  <br/>
+              <br/>
+              Jan Alfred Alba 
+			  <br/>
+              09937476799
+			  <br/>
+              jalba.2803@umak.edu.ph </p>
+            </div>
+
+        </div>
+
+        
+       <div class="comment-section">
+    <h2>Leave a Comment</h2>
+    <form id="commentForm" action="https://formspree.io/f/movzpyky" method="POST">
+        <label for="fullName">Full Name</label>
+        <input type="text" id="fullName" name="name" placeholder="Enter your name" required>
+
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" placeholder="Enter your email" required>
+
+        <label for="comment">Your Comment</label>
+        <textarea id="comment" name="comment" placeholder="Type your comment..." required></textarea>
+
+        <button type="submit">Send Comment</button>
+        <div class="success-msg" id="successMsg"></div>
+        <div class="error-msg" id="errorMsg"></div>
+    </form>
+</div>
+
+
+<script> const form = document.getElementById('commentForm');
+    const successMsg = document.getElementById('successMsg');
+    const errorMsg = document.getElementById('errorMsg');
+
+    form.addEventListener('submit', function(event) {
+        event.preventDefault(); // prevent default form submission
+
+        // Validate basic input
+        const name = document.getElementById('fullName').value.trim();
+        const email = document.getElementById('email').value.trim();
+        const comment = document.getElementById('comment').value.trim();
+
+        if(!name || !email || !comment){
+            errorMsg.textContent = "Please fill in all fields.";
+            successMsg.textContent = "";
+            return;
+        }
+
+        // Send form via fetch
+        fetch(form.action, {
+            method: 'POST',
+            headers: { 'Accept': 'application/json' },
+            body: new FormData(form)
+        }).then(response => {
+            if (response.ok) {
+                successMsg.textContent = "Comment sent! Thank you.";
+                errorMsg.textContent = "";
+                form.reset();
+            } else {
+                response.json().then(data => {
+                    if (Object.hasOwn(data, 'errors')) {
+                        errorMsg.textContent = data["errors"].map(e => e.message).join(", ");
+                    } else {
+                        errorMsg.textContent = "Oops! There was a problem submitting your comment.";
+                    }
+                    successMsg.textContent = "";
+                });
+            }
+        }).catch(error => {
+            errorMsg.textContent = "Oops! There was a problem submitting your comment.";
+            successMsg.textContent = "";
+        });
+    });
+	</script>
+
+		</body>
+	</html>
